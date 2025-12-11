@@ -1,0 +1,27 @@
+Face
+├── .env
+├── .gitignore
+├── .python-version
+├── README.md
+├── database.py
+├── directory_structure.txt
+├── frame-server
+│   ├── main.py
+│   └── requirements.txt
+├── frontend
+│   ├── .env
+│   ├── .env.local
+│   ├── index.html
+│   ├── main.js
+│   ├── package-lock.json
+│   ├── package.json
+│   └── style.css
+├── main.py
+├── models
+│   └── arcface.onnx
+├── models.py
+├── render.yaml
+├── requirements.txt
+├── structure.py
+├── test_onnx.py
+└── utils.py

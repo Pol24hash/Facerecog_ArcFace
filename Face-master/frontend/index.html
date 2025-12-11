@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FR-SPB Face Recognition Security Patrol Bot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="nav-title">FR-SPB Face Recognition Security Patrol Bot</span>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn active" onclick="showTab('register')">Register</button>
+                <button class="nav-btn" onclick="showTab('recognize')">ESP32-CAM</button>
+                <button class="nav-btn" onclick="showTab('webcam')">Webcam</button>
+                <button class="nav-btn" onclick="showTab('gallery')">Gallery</button>
+                <button class="nav-btn" onclick="showTab('alerts')">Alerts</button>
+                <button class="nav-btn" onclick="showTab('logs')">Logs</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Register Tab -->
+        <div id="register" class="tab-content active">
+            <div class="content-wrapper">
+                <h2>Register New Face</h2>
+                <form id="registerForm">
+                    <input type="text" id="name" placeholder="Enter name" required>
+
+                    <select id="type" required>
+                        <option value="user">User</option>
+                        <option value="wanted">Wanted</option>
+                    </select>
+
+                    <div class="webcam-container">
+                        <video id="registerVideo" autoplay playsinline></video>
+                    </div>
+
+                    <label for="fileUpload">Or upload an image:</label>
+                    <input type="file" id="fileUpload" accept="image/*">
+
+                    <div class="button-group">
+                        <button type="button" id="startRegisterWebcam">Start Webcam</button>
+                        <button type="submit">Capture & Register</button>
+                    </div>
+                </form>
+                <div id="registerResult" class="result"></div>
+            </div>
+        </div>
+
+        <!-- Recognize Tab (ESP32 frames) -->
+        <div id="recognize" class="tab-content">
+            <div class="content-wrapper">
+                <h2>ESP32-CAM Recognition</h2>
+                <div class="webcam-container">
+                    <canvas id="esp32Canvas"></canvas>
+                </div>
+                <div id="recognizeResult" class="result"></div>
+            </div>
+        </div>
+
+        <!-- Webcam Tab -->
+        <div id="webcam" class="tab-content">
+            <div class="content-wrapper">
+                <h2>Webcam Recognition</h2>
+                <div class="webcam-container">
+                    <video id="webcamVideo" autoplay playsinline></video>
+                    <canvas id="webcamCanvas"></canvas>
+                </div>
+                <div id="webcamResult" class="result"></div>
+                <div class="button-group">
+                    <button id="startWebcam">Start Webcam</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery Tab -->
+        <div id="gallery" class="tab-content">
+            <div class="content-wrapper-wide">
+                <div class="section-header">
+                    <h2>Registered Faces</h2>
+                    <button onclick="loadGallery()">Refresh Gallery</button>
+                </div>
+                <div id="galleryContent" class="gallery"></div>
+            </div>
+        </div>
+
+        <!-- Alert Email Tab -->
+        <div id="alerts" class="tab-content">
+            <div class="content-wrapper">
+                <h2>Alert Email Settings</h2>
+                <form id="alertEmailForm">
+                    <input type="email" id="alertEmailInput" placeholder="Email to receive wanted alerts" required>
+                    <button type="submit">Save Email</button>
+                </form>
+                <div id="alertEmailResult" class="result"></div>
+            </div>
+        </div>
+
+        <!-- Logs Tab -->
+        <div id="logs" class="tab-content">
+            <div class="content-wrapper-wide">
+                <h2>Detection Logs</h2>
+                <div class="logs-filters">
+                    <button onclick="loadLogs('all', true)">Latest 20 (All)</button>
+                    <button onclick="loadLogs('wanted', true)">Wanted</button>
+                    <button onclick="loadLogs('unknown', true)">Unknown</button>
+                </div>
+                <div id="logsContent" class="logs-list"></div>
+                <div class="logs-load-more" id="loadMoreContainer" style="display: none;">
+                    <button onclick="loadMoreLogs()" id="loadMoreBtn">Load More Logs</button>
+                </div>
+            </div>  
+        </div>
+    </div>
+
+    <script src="main.js" defer></script>
+</body>
+</html>
